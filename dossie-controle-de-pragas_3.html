@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê de Campo — Controle de Pragas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2B36;
+    --paper:#FAF6EE;
+    --card:#FFFFFF;
+    --orange:#F1641E;
+    --orange-dark:#C94E12;
+    --blue:#3FAFD8;
+    --green:#2E9E4F;
+    --line:#E4DCC9;
+    --mute:#6B5B43;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  .page{max-width:1080px;margin:0 auto;padding-bottom:80px;}
+  h1,h2,h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin:0;
+    color:var(--ink);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+
+  /* ===== MASTHEAD (réplica da identidade AllianceMK) ===== */
+  .masthead-bar{
+    background:var(--orange);
+    color:#fff;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:8px 24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .masthead-bar span{opacity:0.95;}
+  .masthead-bar2{
+    background:var(--blue);
+    height:6px;
+  }
+  .masthead{
+    padding:40px 32px 32px;
+    border-bottom:2px solid var(--line);
+  }
+  .masthead .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--mute);
+    letter-spacing:0.08em;
+    margin-bottom:10px;
+  }
+  .masthead h1{font-size:clamp(28px,5vw,46px);line-height:1.05;max-width:760px;}
+  .masthead .sub{
+    margin-top:14px;
+    max-width:640px;
+    color:#3a4b58;
+    font-size:16px;
+  }
+  .ref-stamp{
+    margin-top:20px;
+    display:inline-block;
+    border:1.5px solid var(--ink);
+    padding:6px 14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    transform:rotate(-1.5deg);
+  }
+
+  /* ===== STAT STRIP ===== */
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-bottom:2px solid var(--line);
+  }
+  .stat{
+    padding:22px 18px;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Oswald',sans-serif;
+    font-size:30px;
+    color:var(--orange-dark);
+    line-height:1;
+  }
+  .stat .lbl{
+    margin-top:6px;
+    font-size:12.5px;
+    color:var(--mute);
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:48px 32px;border-bottom:2px solid var(--line);}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;}
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--orange);
+    font-size:14px;
+  }
+  section h2{font-size:26px;}
+  .section-note{color:var(--mute);font-size:14.5px;max-width:640px;margin-top:8px;}
+
+  /* ===== TIMELINE (Otto Orkin -> AllianceMK) ===== */
+  .timeline{display:flex;flex-direction:column;gap:0;}
+  .t-row{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:18px;
+    padding:16px 0;
+    border-top:1px dashed var(--line);
+  }
+  .t-row:first-child{border-top:none;}
+  .t-year{font-family:'IBM Plex Mono',monospace;color:var(--orange-dark);font-weight:600;}
+  .t-title{font-weight:600;}
+  .t-desc{color:#445;font-size:14.5px;margin-top:2px;}
+  .t-row.empty .t-title{color:var(--blue);}
+
+  /* ===== BENCHMARK TICKETS ===== */
+  .tickets{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+  }
+  .ticket{
+    background:var(--card);
+    border:1.5px solid var(--ink);
+    position:relative;
+    padding:20px 20px 18px;
+    background-image: radial-gradient(circle, var(--paper) 4.5px, transparent 4.5px);
+    background-size: 14px 14px;
+    background-position: -7px 0;
+    background-repeat: repeat-y;
+  }
+  .ticket::before{
+    content:"";
+    position:absolute;
+    left:14px;top:0;bottom:0;
+    border-left:1.5px dashed #c8bfa8;
+  }
+  .ticket-inner{padding-left:14px;}
+  .ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .ticket-name{font-family:'Oswald',sans-serif;font-size:21px;}
+  .ticket-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    border:1.5px solid var(--orange);
+    color:var(--orange-dark);
+    padding:3px 8px;
+    transform:rotate(-3deg);
+    white-space:nowrap;
+  }
+  .ticket-tag.green{border-color:var(--green);color:var(--green);}
+  .ticket-tag.blue{border-color:var(--blue);color:#1d7a99;}
+  .ticket-meta{font-size:12.5px;color:var(--mute);margin-top:2px;}
+  .ticket-grid{
+    margin-top:14px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 16px;
+    font-size:13.5px;
+  }
+  .ticket-grid .k{color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;}
+  .ticket-grid .v{font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .ticket-note{
+    margin-top:14px;
+    font-size:13px;
+    color:#445;
+    border-top:1px dashed var(--line);
+    padding-top:10px;
+  }
+
+  /* ===== SEASONALITY ===== */
+  .season-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;}
+  @media (max-width:760px){.season-wrap{grid-template-columns:1fr;}}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:160px;border-bottom:1.5px solid var(--ink);padding-top:10px;}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .bar{width:100%;background:var(--orange);}
+  .bar.peak{background:var(--orange-dark);}
+  .bar.low{background:#EAD9C2;}
+  .bar-lbl{font-size:10px;color:var(--mute);margin-top:6px;font-family:'IBM Plex Mono',monospace;}
+  .q-table{font-size:13.5px;}
+  .q-table table{width:100%;border-collapse:collapse;}
+  .q-table td,.q-table th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;}
+  .q-table th{font-size:11px;text-transform:uppercase;color:var(--mute);font-weight:600;}
+  .q-table td.mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ===== REGULATION ===== */
+  .reg-list{display:flex;flex-direction:column;gap:0;}
+  .reg-item{
+    display:grid;grid-template-columns:130px 1fr;gap:18px;
+    padding:16px 0;border-top:1px dashed var(--line);
+  }
+  .reg-item:first-child{border-top:none;}
+  .reg-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#fff;background:var(--ink);display:inline-block;padding:4px 8px;height:fit-content;}
+  .reg-tag.fed{background:var(--orange-dark);}
+  .reg-tag.est{background:var(--blue);}
+  .reg-tag.amb{background:var(--green);}
+  .reg-title{font-weight:600;}
+  .reg-desc{color:#445;font-size:14px;margin-top:3px;}
+
+  /* ===== RISK GRID ===== */
+  .risk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .risk-card{border:1.5px solid var(--ink);padding:18px;background:var(--card);}
+  .risk-card h3{font-size:16px;margin-bottom:6px;}
+  .risk-card p{font-size:13.8px;color:#445;margin:0;}
+  .case-box{
+    margin-top:22px;
+    border-left:4px solid var(--orange);
+    background:#FFF6EF;
+    padding:16px 18px;
+    font-size:14px;
+  }
+  .case-box .case-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange-dark);text-transform:uppercase;letter-spacing:.05em;}
+
+  /* ===== INNOVATION ===== */
+  .innov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media (max-width:760px){.innov-grid,.risk-grid,.tickets{grid-template-columns:1fr;}}
+  .innov-card{border:1px solid var(--line);background:var(--card);padding:16px;}
+  .innov-card .ic-num{font-family:'IBM Plex Mono',monospace;color:var(--orange);font-size:12px;}
+  .innov-card h3{font-size:14.5px;margin:8px 0 6px;text-transform:none;font-family:'Source Sans 3',sans-serif;font-weight:700;}
+  .innov-card p{font-size:13px;color:#445;margin:0;}
+
+  /* ===== BOWTIE FUNNEL ===== */
+  .bowtie-disclosure{border:1.5px solid var(--ink);background:var(--card);}
+  .bowtie-disclosure summary{
+    list-style:none;
+    cursor:pointer;
+    padding:16px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Oswald',sans-serif;
+    font-size:16px;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+  }
+  .bowtie-disclosure summary::-webkit-details-marker{display:none;}
+  .bowtie-disclosure summary .chevron{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--orange-dark);
+    transition:transform .2s ease;
+    text-transform:none;
+  }
+  .bowtie-disclosure[open] summary .chevron{transform:rotate(180deg);}
+  .bowtie-disclosure summary .hint{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--mute);
+    text-transform:none;
+    margin-left:auto;
+    margin-right:16px;
+  }
+  .bowtie-body{
+    padding:8px 24px 26px;
+    border-top:1.5px dashed var(--line);
+  }
+  .bowtie-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 28px;
+    margin-top:18px;
+  }
+  @media (max-width:760px){.bowtie-cols{grid-template-columns:1fr;}}
+  .bowtie-col-head{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:14px;
+  }
+  .bowtie-col-head.left{color:var(--orange-dark);}
+  .bowtie-col-head.right{color:var(--green);}
+  .bw-stage{margin:0 auto 10px;text-align:center;}
+  .bw-bar{
+    margin:0 auto;
+    background:var(--orange);
+    color:#fff;
+    padding:9px 10px;
+    font-size:13px;
+    font-weight:600;
+  }
+  .bw-bar.right{background:var(--green);}
+  .bw-bar.knot{background:var(--ink);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.03em;}
+  .bw-meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--mute);
+    margin-top:4px;
+  }
+  .bw-knot-wrap{grid-column:1/-1;text-align:center;margin:6px 0 14px;}
+  .bw-knot-wrap .bw-bar{width:46%;}
+  @media (max-width:760px){.bw-knot-wrap .bw-bar{width:90%;}}
+  .bowtie-summary-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:28px;
+    margin-top:6px;padding-top:18px;border-top:1.5px solid var(--line);
+  }
+  @media (max-width:760px){.bowtie-summary-row{grid-template-columns:1fr;}}
+  .bw-total{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--ink);}
+  .bw-total-lbl{font-size:12px;color:var(--mute);margin-top:2px;}
+  .bowtie-disclaimer{
+    margin-top:16px;font-size:12px;color:var(--mute);
+    border-left:3px solid var(--blue);padding:8px 12px;background:#F2FAFD;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:var(--ink);
+    color:#F5F1E6;
+    padding:54px 32px;
+    text-align:left;
+  }
+  .closing h2{color:#fff;font-size:24px;max-width:680px;line-height:1.25;}
+  .closing p{max-width:640px;color:#cfd6db;font-size:14.5px;margin-top:14px;}
+  .closing .sign{margin-top:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--orange);}
+  footer.legal{
+    padding:20px 32px;
+    font-size:11.5px;
+    color:var(--mute);
+    font-family:'IBM Plex Mono',monospace;
+  }
+</style>
+</head>
+<body>
+<div class="masthead-bar">
+  <span>DOSSIÊ DE ESTUDO — NÃO É RECOMENDAÇÃO DE INVESTIMENTO</span>
+  <span>REGIÃO DE REFERÊNCIA: RMC / CAMPINAS-SP</span>
+</div>
+<div class="masthead-bar2"></div>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">CONTROLE DE PRAGAS — MERCADO, BENCHMARKS E REGULAÇÃO</div>
+    <h1>De rota de bairro a plataforma de bilhões: o que o controle de pragas ensina</h1>
+    <p class="sub">Um apanhado do que separa um operador local — como a AllianceMK, em Campinas — dos consolidadores globais do setor: Rollins, Rentokil e Anticimex.</p>
+    <div class="ref-stamp mono">Nº REF. 2026-PEST-001 · COMPILADO EM 30/06/2026</div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat"><div class="num">28%</div><div class="lbl">mortalidade acumulada em 5 anos no setor<br><span style="font-size:10.5px;opacity:.8;">Sebrae/PR, 2022 — 942 empresas fechadas no ano</span></div></div>
+    <div class="stat"><div class="num">15-16</div><div class="lbl">anos de operação estimados da AllianceMK<br><span style="font-size:10.5px;opacity:.8;">registro CNPJ — fundação 2009/2010</span></div></div>
+    <div class="stat"><div class="num">18-28%</div><div class="lbl">faixa de margem EBITDA saudável para operadores bem geridos<br><span style="font-size:10.5px;opacity:.8;">benchmark setorial, mid-market EUA</span></div></div>
+    <div class="stat"><div class="num">US$26bi</div><div class="lbl">valor de mercado da Rollins (NYSE: ROL)<br><span style="font-size:10.5px;opacity:.8;">aprox. nov/2025</span></div></div>
+  </div>
+
+  <!-- FRAGMENTAÇÃO -->
+  <section>
+    <div class="section-head">
+      <span class="section-num mono">01</span>
+      <h2>Um mercado pulverizado de ponta a ponta</h2>
+    </div>
+    <p class="section-note">Diferente dos EUA — onde seis grandes players controlam ~45% do mercado — o Brasil é dominado por operadores locais sem marca nacional, sem sistema de gestão e sem consolidador.</p>
+    <div class="stat-strip" style="border:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);">
+      <div class="stat"><div class="num">33.782</div><div class="lbl">empresas com CNAE de controle de pragas no Brasil</div></div>
+      <div class="stat"><div class="num">84%</div><div class="lbl">são micro e pequenas empresas (Sebrae/PR)</div></div>
+      <div class="stat"><div class="num">3.276</div><div class="lbl">municípios com presença do setor — 58,8% do total</div></div>
+      <div class="stat"><div class="num">10 anos</div><div class="lbl">idade média das empresas que sobrevivem</div></div>
+    </div>
+    <p class="ticket-note" style="margin-top:18px;border:none;padding-top:0;">Nos EUA, seis players (Rollins, Rentokil/Terminix, Ecolab, Anticimex, Aptive) somam ~45% do mercado global. No Brasil, os maiores nomes regionais — Nikkey, Mata Pragas, Insetisan — não chegam perto desse nível de concentração. Não existe hoje uma única empresa de capital aberto no setor brasileiro.</p>
+  </section>
+
+  <!-- BENCHMARKS -->
+  <section>
+    <div class="section-head">
+      <span class="section-num mono">02</span>
+      <h2>Quatro fichas de operação</h2>
+    </div>
+    <p class="section-note">Os três consolidadores que servem de referência global, lado a lado com o perfil estimado da AllianceMK.</p>
+    <div class="tickets">
+
+      <div class="ticket">
+        <div class="ticket-inner">
+          <div class="ticket-top">
+            <div><div class="ticket-name">Rollins (ROL)</div><div class="ticket-meta">NYSE · fundada 1948 · pest control desde 1964</div></div>
+            <div class="ticket-tag">CAPITAL ABERTO</div>
+          </div>
+          <div class="ticket-grid">
+            <div><div class="k">Receita 2025</div><div class="v">US$ 3,76 bi</div></div>
+            <div><div class="k">Crescimento</div><div class="v">+11,0%</div></div>
+            <div><div class="k">Margem EBITDA</div><div class="v">~22-23%</div></div>
+            <div><div class="k">Funcionários</div><div class="v">21.946</div></div>
+            <div><div class="k">Mix de receita</div><div class="v">75% recorrente</div></div>
+            <div><div class="k">Retorno desde 2000</div><div class="v">+12.700%</div></div>
+          </div>
+          <div class="ticket-note">Modelo: 850+ unidades próprias + 197 franquias (majoritariamente internacionais). Cresce por aquisição de pequenos operadores a 3-5x EBITDA.</div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-inner">
+          <div class="ticket-top">
+            <div><div class="ticket-name">Rentokil Initial (RTO)</div><div class="ticket-meta">NYSE / LSE · fundada 1925, Reino Unido</div></div>
+            <div class="ticket-tag blue">CAPITAL ABERTO</div>
+          </div>
+          <div class="ticket-grid">
+            <div><div class="k">Receita 2024</div><div class="v">£ 5,4 bi</div></div>
+            <div><div class="k">Crescimento</div><div class="v">+1,1%</div></div>
+            <div><div class="k">Margem operac.</div><div class="v">~15,4%</div></div>
+            <div><div class="k">No Brasil desde</div><div class="v">2012</div></div>
+            <div><div class="k">Maior compra</div><div class="v">Terminix · US$ 6,7 bi</div></div>
+            <div><div class="k">Múltiplo pago</div><div class="v">~16-20x EBITDA</div></div>
+          </div>
+          <div class="ticket-note">Comprou a Imunizadora Hoffmann (RS, fundada em 1925) em fev/2024. Integração da Terminix ainda pesa na margem.</div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-inner">
+          <div class="ticket-top">
+            <div><div class="ticket-name">Anticimex</div><div class="ticket-meta">Privada (fundo EQT) · fundada 1934, Suécia</div></div>
+            <div class="ticket-tag green">PRIVATE EQUITY</div>
+          </div>
+          <div class="ticket-grid">
+            <div><div class="k">Receita 2020</div><div class="v">SEK 8,5 bi</div></div>
+            <div><div class="k">Margem EBITA</div><div class="v">~42%</div></div>
+            <div><div class="k">Dispositivos SMART</div><div class="v">525 mil+</div></div>
+            <div><div class="k">% receita via IoT</div><div class="v">~14%</div></div>
+            <div><div class="k">Aquisições desde 2012</div><div class="v">400+</div></div>
+            <div><div class="k">Valuation (2021)</div><div class="v">~US$ 7,2 bi</div></div>
+          </div>
+          <div class="ticket-note">Vende monitoramento contínuo, não dedetização pontual. Contratos 30% maiores e churn pela metade do controle tradicional.</div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-inner">
+          <div class="ticket-top">
+            <div><div class="ticket-name">AllianceMK</div><div class="ticket-meta">Privada, familiar · Campinas-SP · fundada 2009/10</div></div>
+          </div>
+          <div class="ticket-grid">
+            <div><div class="k">Receita</div><div class="v">não divulgada</div></div>
+            <div><div class="k">Idade</div><div class="v">15-16 anos</div></div>
+            <div><div class="k">Sócios</div><div class="v">Cleuza e Murilo</div></div>
+            <div><div class="k">Território</div><div class="v">RMC + Jundiaí</div></div>
+            <div><div class="k">Mix de receita</div><div class="v">majorit. avulso</div></div>
+            <div><div class="k">Licenças</div><div class="v">CEVS ativo</div></div>
+          </div>
+          <div class="ticket-note">O gap para o benchmark não é técnico — é de modelo de receita: falta recorrência contratada e independência dos donos.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SEASONALITY -->
+  <section>
+    <div class="section-head">
+      <span class="section-num mono">03</span>
+      <h2>Sazonalidade: hemisférios invertidos</h2>
+    </div>
+    <p class="section-note">No Brasil, o pico de chamados segue o verão (dez–mar). Nos EUA, a Rollins reporta pico no Q3 (jul–set) — exatamente o oposto.</p>
+    <div class="season-wrap">
+      <div>
+        <div class="bars">
+          <div class="bar-col"><div class="bar peak" style="height:95%"></div><div class="bar-lbl">JAN</div></div>
+          <div class="bar-col"><div class="bar peak" style="height:100%"></div><div class="bar-lbl">FEV</div></div>
+          <div class="bar-col"><div class="bar peak" style="height:90%"></div><div class="bar-lbl">MAR</div></div>
+          <div class="bar-col"><div class="bar" style="height:70%"></div><div class="bar-lbl">ABR</div></div>
+          <div class="bar-col"><div class="bar low" style="height:55%"></div><div class="bar-lbl">MAI</div></div>
+          <div class="bar-col"><div class="bar low" style="height:45%"></div><div class="bar-lbl">JUN</div></div>
+          <div class="bar-col"><div class="bar low" style="height:40%"></div><div class="bar-lbl">JUL</div></div>
+          <div class="bar-col"><div class="bar low" style="height:45%"></div><div class="bar-lbl">AGO</div></div>
+          <div class="bar-col"><div class="bar" style="height:55%"></div><div class="bar-lbl">SET</div></div>
+          <div class="bar-col"><div class="bar" style="height:65%"></div><div class="bar-lbl">OUT</div></div>
+          <div class="bar-col"><div class="bar" style="height:75%"></div><div class="bar-lbl">NOV</div></div>
+          <div class="bar-col"><div class="bar peak" style="height:90%"></div><div class="bar-lbl">DEZ</div></div>
+        </div>
+        <p class="section-note" style="margin-top:14px;">Intensidade estimada de chamados no Brasil — calor + chuva deslocam e aceleram a reprodução de pragas urbanas.</p>
+      </div>
+      <div class="q-table">
+        <table>
+          <tr><th>Trimestre Rollins (EUA)</th><th>Receita 2025</th></tr>
+          <tr><td>Q1 (jan-mar)</td><td class="mono">US$ 822M</td></tr>
+          <tr><td>Q2 (abr-jun)</td><td class="mono">US$ 999M</td></tr>
+          <tr><td>Q3 (jul-set) — pico</td><td class="mono">US$ 1.026M</td></tr>
+          <tr><td>Q4 (out-dez)</td><td class="mono">US$ 912M</td></tr>
+        </table>
+        <p class="section-note" style="margin-top:14px;">Para uma operação no Brasil, isso significa: caixa para investir em aquisição/marketing deveria ser reservado nos meses de baixa (jun-ago) para captar o pico de dez-mar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGULATION -->
+  <section>
+    <div class="section-head">
+      <span class="section-num mono">04</span>
+      <h2>O que regula o setor</h2>
+    </div>
+    <div class="reg-list">
+      <div class="reg-item">
+        <div class="reg-tag fed">FEDERAL</div>
+        <div><div class="reg-title">RDC 622/2022 — ANVISA</div><div class="reg-desc">Substituiu a RDC 52/2009. Exige empresa licenciada, RT habilitado, produtos saneantes registrados e veículo com compartimento isolado para transporte.</div></div>
+      </div>
+      <div class="reg-item">
+        <div class="reg-tag fed">FEDERAL/ESTADUAL</div>
+        <div><div class="reg-title">CEVS + Responsável Técnico (RT)</div><div class="reg-desc">Licença sanitária obrigatória e profissional habilitado registrado em conselho — sem isso a operação é ilegal. É a barreira regulatória central do setor, mas é superável.</div></div>
+      </div>
+      <div class="reg-item">
+        <div class="reg-tag est">ESTADUAL</div>
+        <div><div class="reg-title">Lei MG 25.154/2025</div><div class="reg-desc">Exige filial licenciada no próprio estado para atuar — barreira territorial que pode se espalhar para outros estados.</div></div>
+      </div>
+      <div class="reg-item">
+        <div class="reg-tag fed">EM TRAMITAÇÃO</div>
+        <div><div class="reg-title">PL 1367/22 (federal)</div><div class="reg-desc">Pretende estruturar o setor com legislação própria. Emenda em discussão retira exigência de curso superior para o RT.</div></div>
+      </div>
+      <div class="reg-item">
+        <div class="reg-tag amb">AMBIENTAL</div>
+        <div><div class="reg-title">Restrição a químicos (tendência global)</div><div class="reg-desc">UE baniu neonicotinoides em uso externo; tendência mundial empurra o setor para biopesticidas e métodos não tóxicos.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section>
+    <div class="section-head">
+      <span class="section-num mono">05</span>
+      <h2>Por que esse tipo de empresa quebra ou perde valor</h2>
+    </div>
+    <div class="risk-grid">
+      <div class="risk-card"><h3>Dependência dos donos</h3><p>O maior destruidor de múltiplo do setor. Se o dono sai de cena, a operação não tem estrutura para continuar sozinha.</p></div>
+      <div class="risk-card"><h3>Baixa recorrência</h3><p>Negócio baseado em serviço avulso vale 2,5-5x SDE. O mesmo negócio com contrato recorrente vale 7-10x.</p></div>
+      <div class="risk-card"><h3>Concentração de clientes</h3><p>Mais de 15% da receita vindo de um único cliente já gera desconto relevante no valuation.</p></div>
+      <div class="risk-card"><h3>Informalidade</h3><p>Concorrentes sem CEVS nem RT cobram 30-40% menos e corroem a base residencial, mais sensível a preço.</p></div>
+    </div>
+    <div class="case-box">
+      <span class="case-tag">Caso real</span>
+      <p style="margin:6px 0 0;">Em 1999, a dedetização de um posto de saúde em Porto Alegre com clorpirifós intoxicou 139 funcionários. O caso gerou condenação por danos morais e ilustra a cadeia de responsabilização que pode alcançar a empresa contratada — risco trabalhista e de responsabilidade civil que qualquer due diligence precisa olhar de perto.</p>
+    </div>
+  </section>
+
+  <!-- INNOVATION -->
+  <section>
+    <div class="section-head">
+      <span class="section-num mono">06</span>
+      <h2>O que está mudando o jogo</h2>
+    </div>
+    <div class="innov-grid">
+      <div class="innov-card"><div class="ic-num">A</div><h3>Monitoramento IoT</h3><p>Sensores e armadilhas conectadas (Anticimex SMART, Rentokil PestConnect) reduzem visitas e elevam recorrência.</p></div>
+      <div class="innov-card"><div class="ic-num">B</div><h3>Biopesticidas</h3><p>Pressão regulatória empurra para alternativas não tóxicas. Brasil já é referência mundial em controle biológico agrícola.</p></div>
+      <div class="innov-card"><div class="ic-num">C</div><h3>Software FSM</h3><p>Gestão de rotas, cobrança recorrente e compliance químico (FieldRoutes, PestPac, GorillaDesk).</p></div>
+      <div class="innov-card"><div class="ic-num">D</div><h3>Modelo de assinatura</h3><p>É o fator central de valuation: converte serviço pontual em contrato, e contrato em múltiplo maior.</p></div>
+    </div>
+  </section>
+
+  <!-- BOWTIE FUNNEL -->
+  <section>
+    <div class="section-head">
+      <span class="section-num mono">07</span>
+      <h2>Receita dos dois lados do funil</h2>
+    </div>
+    <p class="section-note">O funil bowtie separa a receita gerada por <strong>aquisição</strong> (lado esquerdo, afunilando até o fechamento) da receita gerada por <strong>expansão</strong> da carteira já existente (lado direito, alargando a partir do cliente ativo). É essa segunda metade que move o múltiplo do negócio.</p>
+
+    <details class="bowtie-disclosure">
+      <summary>
+        Ver funil bowtie
+        <span class="hint">cenário ilustrativo · 100 leads/mês</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="bowtie-body">
+        <div class="bowtie-cols">
+
+          <div>
+            <div class="bowtie-col-head left">← Aquisição (receita nova)</div>
+            <div class="bw-stage"><div class="bw-bar" style="width:96%;">100 leads/mês</div><div class="bw-meta">visitas + ligações + indicação orgânica</div></div>
+            <div class="bw-stage"><div class="bw-bar" style="width:72%;">70 orçamentos enviados</div><div class="bw-meta">taxa de visita→orçamento: 70%</div></div>
+            <div class="bw-stage"><div class="bw-bar" style="width:46%;">28 contratos fechados</div><div class="bw-meta">conversão orçamento→fechamento: 40%</div></div>
+          </div>
+
+          <div>
+            <div class="bowtie-col-head right">Expansão (receita recorrente) →</div>
+            <div class="bw-stage"><div class="bw-bar right" style="width:46%;">28 clientes ativos</div><div class="bw-meta">base inicial = ponto de partida da expansão</div></div>
+            <div class="bw-stage"><div class="bw-bar right" style="width:72%;">21 renovam o plano</div><div class="bw-meta">retenção anual: 75%</div></div>
+            <div class="bw-stage"><div class="bw-bar right" style="width:96%;">9 fazem upsell + 6 indicam</div><div class="bw-meta">attach rate 32% · indicação 21%</div></div>
+          </div>
+
+          <div class="bw-knot-wrap">
+            <div class="bw-bar knot">Nó: cliente ativo</div>
+            <div class="bw-meta">ponto onde a receita de aquisição vira receita de expansão</div>
+          </div>
+
+        </div>
+
+        <div class="bowtie-summary-row">
+          <div>
+            <div class="bw-total">R$ 18.200<span style="font-size:13px;color:var(--mute);"> /mês</span></div>
+            <div class="bw-total-lbl">receita nova (28 contratos × ticket médio R$ 650, serviço avulso) — não se repete sozinha</div>
+          </div>
+          <div>
+            <div class="bw-total" style="color:var(--green);">R$ 19.270<span style="font-size:13px;color:var(--mute);"> /mês</span></div>
+            <div class="bw-total-lbl">receita recorrente + upsell + indicação — cresce mês a mês mesmo sem novo lead</div>
+          </div>
+        </div>
+
+        <div class="bowtie-disclaimer">Números ilustrativos para visualizar o modelo, não dados reais da AllianceMK. Troque pelos números reais da operação para usar como ferramenta de decisão — o ponto que o gráfico sustenta é estrutural: a partir de um certo volume de carteira, o lado direito do bowtie passa a gerar mais receita que o lado esquerdo, e é essa proporção que os benchmarks (Rollins, Anticimex) usam para justificar múltiplo maior.</div>
+      </div>
+    </details>
+  </section>
+
+  <div class="closing">
+    <h2>O Brasil de controle de pragas hoje é o que os EUA eram em 1964 — fragmentado, sem consolidador, esperando alguém tratar isso como plataforma.</h2>
+    <p>A diferença entre repetir a história da Rollins e só observá-la de fora não é capital. É decidir operar com cabeça de plataforma — recorrência contratada, profissionalização da gestão e densidade de rota — em vez de operar como mais um prestador de serviço avulso.</p>
+    <div class="sign">— compilado a partir de pesquisa sobre AllianceMK, Rollins (ROL), Rentokil (RTO) e Anticimex</div>
+  </div>
+
+  <footer class="legal">
+    Dados de fontes públicas (relatórios anuais, Wikipedia, SEBRAE, ANVISA, imprensa especializada) · estimativas de mercado tratadas como ordem de grandeza · não constitui recomendação de investimento.
+  </footer>
+
+</div>
+</body>
+</html>
